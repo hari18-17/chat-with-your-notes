@@ -1,0 +1,980 @@
+{
+  "pdf_path": "data/machine_learning_study_notes.pdf",
+  "pdf_backend": "builtin",
+  "num_pages": 8,
+  "total_words": 2449,
+  "pages_summary": [
+    {
+      "page": 1,
+      "text": "Foundations of Machine Learning 1.1 Core Learning Paradigms Machine learning builds mathematical models that infer patterns directly from data rather than relying on hand-coded rules. Three primary paradigms cover most modern applications. In supervised learning, every training example contains input features paired with a ground-truth label; tasks include classification (predicting discrete categories such as spam or legitimate email) and regression (predicting continuous values such as house prices). In unsupervised learning, the dataset has no labels, and algorithms uncover hidden structure through clustering (such as k-means) or dimensionality reduction (such as PCA). In reinforcement learning, an agent interacts with an environment, chooses actions, and maximizes cumulative reward over time. 1.2 Features, Labels, and Data Hygiene An observation is typically represented as a feature vector x containing numeric or encoded categorical measurements, paired with a target label y. Before training begins, practitioners inspect missing values, duplicate rows, outliers, and unit mismatches. A critical pitfall is target leakage, which occurs when information unavailable at prediction time accidentally enters the training features, causing artificially high offline scores that collapse in production. 1.3 Dataset Splits and Generalization To measure how well a model generalizes to unseen data, datasets are partitioned into three disjoint subsets. A common dataset split ratio is 70% training, 15% validation, and 15% testing for small-to-medium datasets, while very large datasets may use 90/5/5 or 98/1/1 splits. The training set fits model parameters such as weights and tree thresholds. The validation set guides hyperparameter tuning, architecture choices, and early stopping. The test set stays strictly locked until the very end to produce an unbiased final evaluation score. Key Takeaway: Always separate training, validation, and test data before scaling, imputation, or feature selection so preprocessing statistics never leak from evaluation sets. Assignment 3 & Mini Project 3 | Sample Study Document Page 1 of 8",
+      "word_count": 302,
+      "char_count": 2140
+    },
+    {
+      "page": 2,
+      "text": "Linear and Logistic Regression 2.1 Linear Regression and Gradient Descent Linear regression models a continuous target as a weighted sum of input features plus an intercept term: y_hat = w*x + b. Model fit is commonly evaluated using Mean Squared Error (MSE), which averages the squared differences between predictions and true targets. Small tabular problems can be solved analytically using Ordinary Least Squares (OLS) via the normal equation. For high-dimensional datasets, practitioners use iterative gradient descent, updating parameters opposite the loss gradient multiplied by a learning rate eta. Feature scaling (standardization or min-max normalization) is critical before running gradient descent because features with wildly different numeric scales create elongated loss contours that cause slow, oscillating, or unstable convergence. 2.2 Logistic Regression for Classification Despite its name, logistic regression solves binary classification problems. It computes a linear score z = w*x + b and converts that unbounded score into a probability between 0 and 1 using the sigmoid function: sigma(z) = 1 / (1 + e^(-z)). Large positive scores approach probability 1, large negative scores approach 0, and z = 0 maps exactly to 0.5. By default, logistic regression applies a decision threshold of 0.50: predictions at or above 0.50 map to the positive class, and values below 0.50 map to the negative class. 2.3 Binary Cross-Entropy and Threshold Tuning Instead of MSE, logistic regression optimizes binary cross-entropy loss (log loss), which strongly penalizes confident wrong predictions and keeps the objective convex. When false negatives carry a higher real-world cost than false positives (for example, cancer screening or fraud detection), teams lower the probability threshold below 0.50 to raise recall at the expense of some precision. Multiclass problems extend this formulation with the softmax function and categorical cross-entropy loss. Key Formulas: MSE = (1/n) * sum((y_i - y_hat_i)^2) | Sigmoid: sigma(z) = 1 / (1 + e^(-z)) | Default Threshold = 0.50 Assignment 3 & Mini Project 3 | Sample Study Document Page 2 of 8",
+      "word_count": 325,
+      "char_count": 2147
+    },
+    {
+      "page": 3,
+      "text": "Decision Trees and Ensemble Methods 3.1 Recursive Splitting and Impurity Criteria Decision trees partition feature space through a hierarchy of axis-aligned if-else rules. At each internal node, the algorithm searches for the feature and threshold that produce the largest reduction in node impurity. Classification trees typically minimize either Gini impurity (G = 1 - sum(p_k^2)) or Shannon entropy (H = -sum(p_k * log2(p_k))), where p_k is the proportion of class k in the node. Regression trees choose splits that minimize variance or squared error inside each child branch. Unconstrained trees easily memorize noise, so hyperparameters such as max_depth, min_samples_leaf, and cost-complexity pruning limit depth. 3.2 Bagging and Random Forests Single decision trees suffer from high variance: small changes in the training set can produce completely different splits. Bagging (bootstrap aggregating) trains many independent trees in parallel on random bootstrap samples drawn with replacement and averages their predictions (or takes a majority vote). Random Forest improves bagging further by considering only a random subset of features at each split, which decorrelates individual trees and substantially lowers variance without increasing bias. 3.3 Boosting and Sequential Error Correction The key difference between Random Forest and Gradient Boosting lies in how trees are built and combined. Random Forest builds deep, independent trees in parallel using bagging to reduce variance, whereas Gradient Boosting builds shallow trees sequentially so each new tree fits the residual errors left by the preceding ensemble, primarily reducing bias. Modern gradient boosting libraries such as XGBoost, LightGBM, and CatBoost add learning-rate shrinkage, regularization penalties, and histogram-based split finding for strong accuracy and speed on structured tabular data. Comparison: Random Forest = parallel independent trees (bagging, variance reduction) | Gradient Boosting = sequential residual-fitting trees (boosting, bias reduction). Assignment 3 & Mini Project 3 | Sample Study Document Page 3 of 8",
+      "word_count": 300,
+      "char_count": 2112
+    },
+    {
+      "page": 4,
+      "text": "Bias-Variance Tradeoff and Overfitting 4.1 Decomposing Prediction Error Expected prediction error decomposes into three components: squared bias, variance, and irreducible noise. Bias measures systematic error caused by overly rigid model assumptions, such as fitting a straight line to curved data. Variance measures how sensitive a model's predictions are to fluctuations in the specific training sample. Irreducible noise stems from unmeasured variables or inherent randomness in the data and cannot be eliminated by any algorithm. 4.2 Underfitting Versus Overfitting Underfitting occurs when a model has high bias and fails to capture the underlying trend; both training error and validation error remain high. Overfitting occurs when a model has high variance and memorizes training noise alongside genuine signal; training error is very low while validation error rises sharply. Plotting learning curves against training size or model complexity reveals this gap clearly: adding more training data primarily helps reduce high variance, whereas richer features or greater model capacity help reduce high bias. 4.3 Cross-Validation and Stratified Splitting A single train-validation split can yield noisy performance estimates on small datasets. In k-fold cross-validation, the dataset is divided into k equal folds; the model trains k times using k - 1 folds and validates on the remaining held-out fold, averaging the final scores. Standard values are k = 5 or k = 10 folds, balancing compute cost against estimate stability. When class proportions are imbalanced (such as rare disease detection or fraud), stratified k-fold splitting should be used so every fold preserves the original class ratio instead of accidentally omitting minority examples. Diagnostic Rule: High train + high val error = Underfitting (High Bias) | Low train + high val error = Overfitting (High Variance) | Use k = 5 or k = 10 folds. Assignment 3 & Mini Project 3 | Sample Study Document Page 4 of 8",
+      "word_count": 304,
+      "char_count": 1982
+    },
+    {
+      "page": 5,
+      "text": "Regularization and Optimization 5.1 L1, L2, and Elastic Net Regularization Regularization discourages overly complex models by adding a penalty term scaled by a hyperparameter lambda to the training loss. L1 regularization (Lasso) adds the sum of absolute weight magnitudes (lambda * sum(|w_j|)), which encourages exact sparsity by driving unimportant feature weights all the way to zero and performing automatic feature selection. L2 regularization (Ridge) adds the sum of squared weights (lambda * sum(w_j^2)), which shrinks large weights smoothly toward zero without forcing them exactly to zero. Elastic Net combines both L1 and L2 penalties to handle correlated feature groups stably. 5.2 Gradient-Based Optimization Algorithms Stochastic Gradient Descent (SGD) updates parameters using mini-batches rather than the entire dataset, enabling scalable training. Adding Momentum accumulates an exponentially weighted average of past gradients to smooth oscillations across steep ravines. RMSProp adapts each parameter's learning rate by dividing by a running root-mean-square of recent squared gradients. The Adam optimizer combines momentum and RMSProp adaptive scaling; its typical default hyperparameters are beta1 = 0.9, beta2 = 0.999, and epsilon = 1e-8 for numerical stability. 5.3 Dropout and Early Stopping Deep neural networks also rely on implicit and structural regularizers. Dropout randomly sets a fraction p of layer activations to zero during each training step, preventing neurons from co-adapting and acting like an approximate ensemble of thinned sub-networks. Early stopping monitors validation loss after each epoch and halts training when no improvement occurs for a configured patience window, restoring the best checkpoint observed so far. Adam Defaults: beta1 = 0.9 | beta2 = 0.999 | epsilon = 1e-8 | L1 (Lasso) = exact zero sparsity | L2 (Ridge) = smooth weight shrinkage. Assignment 3 & Mini Project 3 | Sample Study Document Page 5 of 8",
+      "word_count": 290,
+      "char_count": 1965
+    },
+    {
+      "page": 6,
+      "text": "Model Evaluation Metrics 6.1 Confusion Matrix and Accuracy Pitfalls Classification predictions fall into four counts inside a confusion matrix: True Positives (TP), False Positives (FP), True Negatives (TN), and False Negatives (FN). Overall accuracy equals (TP + TN) / total, which is intuitive when classes are balanced. However, accuracy can be seriously misleading on imbalanced classification datasets. For example, if only 1% of transactions are fraudulent, a naive model that predicts legitimate for every transaction still achieves 99% accuracy while catching zero fraud cases. 6.2 Precision, Recall, F1, and Curve Metrics Instead of relying solely on accuracy for imbalanced problems, practitioners prefer Precision, Recall, F1-score, and Precision-Recall AUC (PR-AUC). Precision = TP / (TP + FP) measures how often positive predictions are truly correct, which matters when false alarms are costly. Recall = TP / (TP + FN) measures what fraction of actual positives the model successfully finds. The F1-score is the harmonic mean of precision and recall: F1 = 2 * (P * R) / (P + R). ROC-AUC tracks true positive rate against false positive rate across all thresholds, whereas PR-AUC focuses specifically on positive-class quality and remains informative under severe class skew. 6.3 Regression Metrics Continuous predictions use error magnitudes rather than class counts. Mean Absolute Error (MAE) averages |y - y_hat| and treats all errors linearly, making it robust to outliers. Root Mean Squared Error (RMSE) takes the square root of MSE, keeping the original target units while penalizing large errors more heavily. R-squared (coefficient of determination) measures the proportion of target variance explained by the model compared with a constant mean baseline, where 1.0 indicates a perfect fit and 0.0 matches the mean baseline. Metric Guide: Imbalanced classes -> Precision, Recall, F1, PR-AUC (avoid raw accuracy). | Regression -> MAE (outlier-robust), RMSE (penalizes big errors), R-squared. Assignment 3 & Mini Project 3 | Sample Study Document Page 6 of 8",
+      "word_count": 315,
+      "char_count": 2077
+    },
+    {
+      "page": 7,
+      "text": "Neural Networks and Backpropagation 7.1 Layers and Nonlinear Activation Functions A multilayer perceptron (MLP) stacks dense linear layers separated by nonlinear activation functions. Without nonlinear activations, stacking linear layers collapses algebraically into a single linear transformation. ReLU (f(x) = max(0, x)) is the default hidden-layer activation because it computes quickly and reduces saturation on positive inputs; Leaky ReLU introduces a small negative slope (such as 0.01) to prevent permanently dead neurons. Sigmoid outputs values in (0, 1) for binary output heads, Tanh outputs values in (-1, 1), and Softmax converts output logits into a normalized probability distribution summing to 1. 7.2 Forward Pass and Backpropagation During the forward pass, inputs flow layer by layer to compute predictions and a scalar loss value. Backpropagation then applies the calculus chain rule backward from the output loss to every weight and bias in the network, computing exact partial derivatives in a single reverse sweep. An optimizer such as SGD or Adam consumes these gradients to update network parameters iteratively across mini-batches and epochs. 7.3 Stabilizing Deep Gradient Flow Deep networks face two classic optimization hazards: vanishing gradients, where repeated multiplication by small derivatives shrinks early-layer updates toward zero, and exploding gradients, where large derivatives blow up weights to NaN values. Key techniques that help prevent vanishing or exploding gradients include using ReLU-family activations instead of saturating sigmoids, Xavier (Glorot) or He weight initialization, batch normalization or layer normalization, residual skip connections, and gradient clipping (capping gradient norms above a fixed threshold such as 1.0 or 5.0). Gradient Stability Checklist: ReLU/Leaky ReLU + He/Xavier initialization + Batch/Layer Normalization + Residual skip connections + Gradient clipping. Assignment 3 & Mini Project 3 | Sample Study Document Page 7 of 8",
+      "word_count": 285,
+      "char_count": 2006
+    },
+    {
+      "page": 8,
+      "text": "Embeddings and Retrieval-Augmented Generation 8.1 Dense Embeddings and Cosine Similarity Information retrieval transforms text passages and user queries into numerical vector embeddings that represent meaning and topical similarity. Two vectors u and v are commonly compared using cosine similarity: cos(u, v) = (u dot v) / (||u|| * ||v||), which ranges from -1 to 1 (or 0 to 1 for non-negative sparse weights). Because cosine similarity compares angle rather than raw length, it prevents long passages from dominating short relevant passages purely because they contain more words. 8.2 Chunking Strategies and Retrieval Evaluation Long documents must be split into smaller chunks before embedding so the retriever can pinpoint exact supporting facts and keep page references accurate. Overlapping sliding windows preserve context when an explanation spans chunk boundaries. Small chunks increase precision for narrow facts but may split multi-sentence answers, whereas larger chunks keep broader context but can dilute keyword specificity. Retrieval quality is measured using Hit@k (whether at least one relevant passage appears in the top k results), Recall@k, and Mean Reciprocal Rank (MRR = average of 1 / rank of the first relevant result). 8.3 RAG Pipeline and Grounded Abstention Retrieval-Augmented Generation (RAG) grounds language model answers in external documents rather than relying solely on memorized parameters. A RAG pipeline consists of four main stages: (1) index the source document into embedded chunks with metadata, (2) retrieve the most relevant passages for a query, (3) augment the prompt or answer context with those retrieved passages, and (4) generate a grounded response citing source page numbers. When retrieved evidence is insufficient or falls below the similarity threshold, the system must abstain from guessing and explicitly return: I could not find this in the document. Four RAG Stages: 1. Index -> 2. Retrieve -> 3. Augment -> 4. Generate (with page citations) | Low evidence -> Return: \"I could not find this in the document\" Assignment 3 & Mini Project 3 | Sample Study Document Page 8 of 8",
+      "word_count": 328,
+      "char_count": 2134
+    }
+  ],
+  "small_config": {
+    "config_label": "Small (60w / 15o)",
+    "chunk_size_words": 60,
+    "overlap_words": 15,
+    "num_chunks": 55,
+    "avg_chunk_words": 57.3,
+    "embedding_backend": "tfidf-svd",
+    "embedding_dim": 16,
+    "vocab_size": 2314,
+    "explained_variance_ratio": 0.4384,
+    "page_hit_at_1": 10,
+    "page_hit_at_3": 10,
+    "full_answer_at_1": 5,
+    "full_answer_at_3": 10,
+    "partial_or_full_at_1": 8,
+    "partial_or_full_at_3": 10,
+    "total_questions": 10,
+    "mrr": 0.8833,
+    "mean_top1_combined_sim": 0.5862,
+    "mean_top1_dense_sim": 0.8389,
+    "mean_top1_tfidf_sim": 0.3336,
+    "questions": [
+      {
+        "question_id": "Q1",
+        "category": "Factual / Numeric",
+        "question": "What dataset split ratio is commonly used for training, validation, and testing when building a machine learning model?",
+        "expected_page": 1,
+        "top1_chunk_id": "s_p01_c05",
+        "top1_page": 1,
+        "top1_combined_score": 0.4811,
+        "top1_dense_score": 0.7086,
+        "top1_tfidf_score": 0.2535,
+        "top1_token_overlap": 0.75,
+        "top3_pages": [
+          1,
+          1,
+          1
+        ],
+        "top3_chunk_ids": [
+          "s_p01_c05",
+          "s_p01_c04",
+          "s_p01_c06"
+        ],
+        "top3_combined_scores": [
+          0.4811,
+          0.4009,
+          0.3589
+        ],
+        "top3_dense_scores": [
+          0.7086,
+          0.7086,
+          0.5556
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 4,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 4,
+        "evidence_groups_total": 4,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "and Generalization To measure how well a model generalizes to unseen data, datasets are partitioned into three disjoint subsets. A common dataset split ratio is 70% training, 15% v..."
+      },
+      {
+        "question_id": "Q2",
+        "category": "Formula / Mechanism",
+        "question": "How does logistic regression convert linear scores into probabilities, and what decision threshold is used by default?",
+        "expected_page": 2,
+        "top1_chunk_id": "s_p02_c04",
+        "top1_page": 2,
+        "top1_combined_score": 0.6044,
+        "top1_dense_score": 0.7869,
+        "top1_tfidf_score": 0.4219,
+        "top1_token_overlap": 1.0,
+        "top3_pages": [
+          2,
+          2,
+          2
+        ],
+        "top3_chunk_ids": [
+          "s_p02_c04",
+          "s_p02_c05",
+          "s_p02_c07"
+        ],
+        "top3_combined_scores": [
+          0.6044,
+          0.5159,
+          0.4208
+        ],
+        "top3_dense_scores": [
+          0.7869,
+          0.7869,
+          0.7869
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 2,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 2,
+        "evidence_groups_total": 2,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "linear score z = w*x + b and converts that unbounded score into a probability between 0 and 1 using the sigmoid function: sigma(z) = 1 / (1 + e^(-z)). Large positive scores approac..."
+      },
+      {
+        "question_id": "Q3",
+        "category": "Conceptual / Why",
+        "question": "Why is feature scaling important before running gradient descent on linear regression?",
+        "expected_page": 2,
+        "top1_chunk_id": "s_p02_c01",
+        "top1_page": 2,
+        "top1_combined_score": 0.6161,
+        "top1_dense_score": 0.9343,
+        "top1_tfidf_score": 0.2979,
+        "top1_token_overlap": 0.5,
+        "top3_pages": [
+          2,
+          2,
+          2
+        ],
+        "top3_chunk_ids": [
+          "s_p02_c01",
+          "s_p02_c02",
+          "s_p02_c03"
+        ],
+        "top3_combined_scores": [
+          0.6161,
+          0.5932,
+          0.5704
+        ],
+        "top3_dense_scores": [
+          0.9343,
+          0.9343,
+          0.9343
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "No",
+        "answer_in_top1_matched": 0,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 2,
+        "evidence_groups_total": 2,
+        "missing_in_top1": [
+          "elongated/contours",
+          "slow/oscillating/unstable/convergence"
+        ],
+        "missing_in_top3": [],
+        "reciprocal_rank": 0.3333,
+        "top1_excerpt": "Linear and Logistic Regression 2.1 Linear Regression and Gradient Descent Linear regression models a continuous target as a weighted sum of input features plus an intercept term: y..."
+      },
+      {
+        "question_id": "Q4",
+        "category": "Comparison",
+        "question": "What is the key difference between Random Forest and Gradient Boosting?",
+        "expected_page": 3,
+        "top1_chunk_id": "s_p03_c05",
+        "top1_page": 3,
+        "top1_combined_score": 0.7019,
+        "top1_dense_score": 0.9768,
+        "top1_tfidf_score": 0.4269,
+        "top1_token_overlap": 1.0,
+        "top3_pages": [
+          3,
+          3,
+          3
+        ],
+        "top3_chunk_ids": [
+          "s_p03_c05",
+          "s_p03_c04",
+          "s_p03_c06"
+        ],
+        "top3_combined_scores": [
+          0.7019,
+          0.6864,
+          0.5974
+        ],
+        "top3_dense_scores": [
+          0.9768,
+          0.9768,
+          0.9768
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 2,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 2,
+        "evidence_groups_total": 2,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "Boosting and Sequential Error Correction The key difference between Random Forest and Gradient Boosting lies in how trees are built and combined. Random Forest builds deep, indepen..."
+      },
+      {
+        "question_id": "Q5",
+        "category": "Factual / Multi-part",
+        "question": "What values of k are standard in k-fold cross-validation, and when should stratified splitting be used?",
+        "expected_page": 4,
+        "top1_chunk_id": "s_p04_c04",
+        "top1_page": 4,
+        "top1_combined_score": 0.6927,
+        "top1_dense_score": 0.9672,
+        "top1_tfidf_score": 0.4181,
+        "top1_token_overlap": 0.8889,
+        "top3_pages": [
+          4,
+          4,
+          4
+        ],
+        "top3_chunk_ids": [
+          "s_p04_c04",
+          "s_p04_c05",
+          "s_p04_c06"
+        ],
+        "top3_combined_scores": [
+          0.6927,
+          0.6256,
+          0.5679
+        ],
+        "top3_dense_scores": [
+          0.9672,
+          0.9672,
+          0.9672
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "No",
+        "answer_in_top1_matched": 0,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 3,
+        "evidence_groups_total": 3,
+        "missing_in_top1": [
+          "k = 5/5",
+          "k = 10/10",
+          "imbalanced"
+        ],
+        "missing_in_top3": [],
+        "reciprocal_rank": 0.5,
+        "top1_excerpt": "reveals this gap clearly: adding more training data primarily helps reduce high variance, whereas richer features or greater model capacity help reduce high bias. 4.3 Cross-Validat..."
+      },
+      {
+        "question_id": "Q6",
+        "category": "Comparison",
+        "question": "How does L1 Lasso regularization differ from L2 Ridge regularization in terms of model weights?",
+        "expected_page": 5,
+        "top1_chunk_id": "s_p05_c07",
+        "top1_page": 5,
+        "top1_combined_score": 0.5256,
+        "top1_dense_score": 0.7792,
+        "top1_tfidf_score": 0.2719,
+        "top1_token_overlap": 0.4286,
+        "top3_pages": [
+          5,
+          5,
+          5
+        ],
+        "top3_chunk_ids": [
+          "s_p05_c07",
+          "s_p05_c06",
+          "s_p05_c01"
+        ],
+        "top3_combined_scores": [
+          0.5256,
+          0.5135,
+          0.4236
+        ],
+        "top3_dense_scores": [
+          0.7792,
+          0.7792,
+          0.6018
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Partial (1/2)",
+        "answer_in_top1_matched": 1,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 2,
+        "evidence_groups_total": 2,
+        "missing_in_top1": [
+          "zero/sparsity"
+        ],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "L2 (Ridge) = smooth weight shrinkage. Assignment 3 & Mini Project 3 | Sample Study Document Page 5 of 8"
+      },
+      {
+        "question_id": "Q7",
+        "category": "Factual / Numeric",
+        "question": "What are the typical default beta1, beta2, and epsilon hyperparameter values for the Adam optimizer?",
+        "expected_page": 5,
+        "top1_chunk_id": "s_p05_c04",
+        "top1_page": 5,
+        "top1_combined_score": 0.5582,
+        "top1_dense_score": 0.8232,
+        "top1_tfidf_score": 0.2932,
+        "top1_token_overlap": 0.875,
+        "top3_pages": [
+          5,
+          5,
+          5
+        ],
+        "top3_chunk_ids": [
+          "s_p05_c04",
+          "s_p05_c05",
+          "s_p05_c06"
+        ],
+        "top3_combined_scores": [
+          0.5582,
+          0.4116,
+          0.3659
+        ],
+        "top3_dense_scores": [
+          0.8232,
+          0.8232,
+          0.5327
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 3,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 3,
+        "evidence_groups_total": 3,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "ravines. RMSProp adapts each parameter's learning rate by dividing by a running root-mean-square of recent squared gradients. The Adam optimizer combines momentum and RMSProp adapt..."
+      },
+      {
+        "question_id": "Q8",
+        "category": "Multi-sentence",
+        "question": "Why can accuracy be misleading on imbalanced classification datasets, and which metrics should be preferred instead?",
+        "expected_page": 6,
+        "top1_chunk_id": "s_p06_c02",
+        "top1_page": 6,
+        "top1_combined_score": 0.6206,
+        "top1_dense_score": 0.9072,
+        "top1_tfidf_score": 0.3339,
+        "top1_token_overlap": 0.8571,
+        "top3_pages": [
+          6,
+          6,
+          6
+        ],
+        "top3_chunk_ids": [
+          "s_p06_c02",
+          "s_p06_c07",
+          "s_p06_c03"
+        ],
+        "top3_combined_scores": [
+          0.6206,
+          0.4998,
+          0.4922
+        ],
+        "top3_dense_scores": [
+          0.9072,
+          0.9072,
+          0.9072
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 4,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 4,
+        "evidence_groups_total": 4,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "are balanced. However, accuracy can be seriously misleading on imbalanced classification datasets. For example, if only 1% of transactions are fraudulent, a naive model that predic..."
+      },
+      {
+        "question_id": "Q9",
+        "category": "List / Multi-fact",
+        "question": "Which techniques help prevent vanishing or exploding gradients in deep neural networks?",
+        "expected_page": 7,
+        "top1_chunk_id": "s_p07_c05",
+        "top1_page": 7,
+        "top1_combined_score": 0.5654,
+        "top1_dense_score": 0.779,
+        "top1_tfidf_score": 0.3518,
+        "top1_token_overlap": 0.625,
+        "top3_pages": [
+          7,
+          7,
+          7
+        ],
+        "top3_chunk_ids": [
+          "s_p07_c05",
+          "s_p07_c04",
+          "s_p07_c06"
+        ],
+        "top3_combined_scores": [
+          0.5654,
+          0.4522,
+          0.4018
+        ],
+        "top3_dense_scores": [
+          0.779,
+          0.779,
+          0.779
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Partial (3/4)",
+        "answer_in_top1_matched": 3,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 4,
+        "evidence_groups_total": 4,
+        "missing_in_top1": [
+          "clipping"
+        ],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "optimization hazards: vanishing gradients, where repeated multiplication by small derivatives shrinks early-layer updates toward zero, and exploding gradients, where large derivati..."
+      },
+      {
+        "question_id": "Q10",
+        "category": "Multi-part / Process",
+        "question": "What are the four main stages of a Retrieval-Augmented Generation pipeline, and what should the system do when retrieved evidence is insufficient?",
+        "expected_page": 8,
+        "top1_chunk_id": "s_p08_c06",
+        "top1_page": 8,
+        "top1_combined_score": 0.4962,
+        "top1_dense_score": 0.7261,
+        "top1_tfidf_score": 0.2664,
+        "top1_token_overlap": 0.5,
+        "top3_pages": [
+          8,
+          8,
+          8
+        ],
+        "top3_chunk_ids": [
+          "s_p08_c06",
+          "s_p08_c05",
+          "s_p08_c07"
+        ],
+        "top3_combined_scores": [
+          0.4962,
+          0.4809,
+          0.4254
+        ],
+        "top3_dense_scores": [
+          0.7261,
+          0.6876,
+          0.7261
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Partial (4/5)",
+        "answer_in_top1_matched": 4,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 5,
+        "evidence_groups_total": 5,
+        "missing_in_top1": [
+          "index"
+        ],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "metadata, (2) retrieve the most relevant passages for a query, (3) augment the prompt or answer context with those retrieved passages, and (4) generate a grounded response citing s..."
+      }
+    ]
+  },
+  "large_config": {
+    "config_label": "Large (150w / 30o)",
+    "chunk_size_words": 150,
+    "overlap_words": 30,
+    "num_chunks": 24,
+    "avg_chunk_words": 122.0,
+    "embedding_backend": "tfidf-svd",
+    "embedding_dim": 16,
+    "vocab_size": 2314,
+    "explained_variance_ratio": 0.8179,
+    "page_hit_at_1": 10,
+    "page_hit_at_3": 10,
+    "full_answer_at_1": 9,
+    "full_answer_at_3": 10,
+    "partial_or_full_at_1": 10,
+    "partial_or_full_at_3": 10,
+    "total_questions": 10,
+    "mrr": 1.0,
+    "mean_top1_combined_sim": 0.6095,
+    "mean_top1_dense_sim": 0.9269,
+    "mean_top1_tfidf_sim": 0.292,
+    "questions": [
+      {
+        "question_id": "Q1",
+        "category": "Factual / Numeric",
+        "question": "What dataset split ratio is commonly used for training, validation, and testing when building a machine learning model?",
+        "expected_page": 1,
+        "top1_chunk_id": "l_p01_c02",
+        "top1_page": 1,
+        "top1_combined_score": 0.5709,
+        "top1_dense_score": 0.94,
+        "top1_tfidf_score": 0.2019,
+        "top1_token_overlap": 0.75,
+        "top3_pages": [
+          1,
+          1,
+          1
+        ],
+        "top3_chunk_ids": [
+          "l_p01_c02",
+          "l_p01_c03",
+          "l_p01_c01"
+        ],
+        "top3_combined_scores": [
+          0.5709,
+          0.4589,
+          0.3178
+        ],
+        "top3_dense_scores": [
+          0.94,
+          0.7472,
+          0.5106
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 4,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 4,
+        "evidence_groups_total": 4,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "a feature vector x containing numeric or encoded categorical measurements, paired with a target label y. Before training begins, practitioners inspect missing values, duplicate row..."
+      },
+      {
+        "question_id": "Q2",
+        "category": "Formula / Mechanism",
+        "question": "How does logistic regression convert linear scores into probabilities, and what decision threshold is used by default?",
+        "expected_page": 2,
+        "top1_chunk_id": "l_p02_c02",
+        "top1_page": 2,
+        "top1_combined_score": 0.5668,
+        "top1_dense_score": 0.8177,
+        "top1_tfidf_score": 0.3158,
+        "top1_token_overlap": 1.0,
+        "top3_pages": [
+          2,
+          2,
+          2
+        ],
+        "top3_chunk_ids": [
+          "l_p02_c02",
+          "l_p02_c01",
+          "l_p02_c03"
+        ],
+        "top3_combined_scores": [
+          0.5668,
+          0.4765,
+          0.3107
+        ],
+        "top3_dense_scores": [
+          0.8177,
+          0.7559,
+          0.5536
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 2,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 2,
+        "evidence_groups_total": 2,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "Regression for Classification Despite its name, logistic regression solves binary classification problems. It computes a linear score z = w*x + b and converts that unbounded score ..."
+      },
+      {
+        "question_id": "Q3",
+        "category": "Conceptual / Why",
+        "question": "Why is feature scaling important before running gradient descent on linear regression?",
+        "expected_page": 2,
+        "top1_chunk_id": "l_p02_c01",
+        "top1_page": 2,
+        "top1_combined_score": 0.6498,
+        "top1_dense_score": 0.957,
+        "top1_tfidf_score": 0.3425,
+        "top1_token_overlap": 0.875,
+        "top3_pages": [
+          2,
+          5,
+          2
+        ],
+        "top3_chunk_ids": [
+          "l_p02_c01",
+          "l_p05_c01",
+          "l_p02_c02"
+        ],
+        "top3_combined_scores": [
+          0.6498,
+          0.211,
+          0.1651
+        ],
+        "top3_dense_scores": [
+          0.957,
+          0.3159,
+          0.2888
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 2,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 2,
+        "evidence_groups_total": 2,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "Linear and Logistic Regression 2.1 Linear Regression and Gradient Descent Linear regression models a continuous target as a weighted sum of input features plus an intercept term: y..."
+      },
+      {
+        "question_id": "Q4",
+        "category": "Comparison",
+        "question": "What is the key difference between Random Forest and Gradient Boosting?",
+        "expected_page": 3,
+        "top1_chunk_id": "l_p03_c02",
+        "top1_page": 3,
+        "top1_combined_score": 0.655,
+        "top1_dense_score": 0.9761,
+        "top1_tfidf_score": 0.3338,
+        "top1_token_overlap": 1.0,
+        "top3_pages": [
+          3,
+          3,
+          3
+        ],
+        "top3_chunk_ids": [
+          "l_p03_c02",
+          "l_p03_c03",
+          "l_p03_c01"
+        ],
+        "top3_combined_scores": [
+          0.655,
+          0.5933,
+          0.1463
+        ],
+        "top3_dense_scores": [
+          0.9761,
+          0.9657,
+          0.2358
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 2,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 2,
+        "evidence_groups_total": 2,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "training set can produce completely different splits. Bagging (bootstrap aggregating) trains many independent trees in parallel on random bootstrap samples drawn with replacement a..."
+      },
+      {
+        "question_id": "Q5",
+        "category": "Factual / Multi-part",
+        "question": "What values of k are standard in k-fold cross-validation, and when should stratified splitting be used?",
+        "expected_page": 4,
+        "top1_chunk_id": "l_p04_c02",
+        "top1_page": 4,
+        "top1_combined_score": 0.674,
+        "top1_dense_score": 0.9571,
+        "top1_tfidf_score": 0.3908,
+        "top1_token_overlap": 1.0,
+        "top3_pages": [
+          4,
+          4,
+          4
+        ],
+        "top3_chunk_ids": [
+          "l_p04_c02",
+          "l_p04_c03",
+          "l_p04_c01"
+        ],
+        "top3_combined_scores": [
+          0.674,
+          0.5317,
+          0.1376
+        ],
+        "top3_dense_scores": [
+          0.9571,
+          0.9541,
+          0.2576
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 3,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 3,
+        "evidence_groups_total": 3,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "low while validation error rises sharply. Plotting learning curves against training size or model complexity reveals this gap clearly: adding more training data primarily helps red..."
+      },
+      {
+        "question_id": "Q6",
+        "category": "Comparison",
+        "question": "How does L1 Lasso regularization differ from L2 Ridge regularization in terms of model weights?",
+        "expected_page": 5,
+        "top1_chunk_id": "l_p05_c03",
+        "top1_page": 5,
+        "top1_combined_score": 0.5421,
+        "top1_dense_score": 0.7869,
+        "top1_tfidf_score": 0.2973,
+        "top1_token_overlap": 0.7143,
+        "top3_pages": [
+          5,
+          5,
+          5
+        ],
+        "top3_chunk_ids": [
+          "l_p05_c03",
+          "l_p05_c02",
+          "l_p05_c01"
+        ],
+        "top3_combined_scores": [
+          0.5421,
+          0.5228,
+          0.4224
+        ],
+        "top3_dense_scores": [
+          0.7869,
+          0.9505,
+          0.6331
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 2,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 2,
+        "evidence_groups_total": 2,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "patience window, restoring the best checkpoint observed so far. Adam Defaults: beta1 = 0.9 | beta2 = 0.999 | epsilon = 1e-8 | L1 (Lasso) = exact zero sparsity | L2 (Ridge) = smooth..."
+      },
+      {
+        "question_id": "Q7",
+        "category": "Factual / Numeric",
+        "question": "What are the typical default beta1, beta2, and epsilon hyperparameter values for the Adam optimizer?",
+        "expected_page": 5,
+        "top1_chunk_id": "l_p05_c03",
+        "top1_page": 5,
+        "top1_combined_score": 0.606,
+        "top1_dense_score": 0.9913,
+        "top1_tfidf_score": 0.2208,
+        "top1_token_overlap": 0.625,
+        "top3_pages": [
+          5,
+          5,
+          7
+        ],
+        "top3_chunk_ids": [
+          "l_p05_c03",
+          "l_p05_c02",
+          "l_p07_c02"
+        ],
+        "top3_combined_scores": [
+          0.606,
+          0.6019,
+          0.0659
+        ],
+        "top3_dense_scores": [
+          0.9913,
+          0.9448,
+          0.0971
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 3,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 3,
+        "evidence_groups_total": 3,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "patience window, restoring the best checkpoint observed so far. Adam Defaults: beta1 = 0.9 | beta2 = 0.999 | epsilon = 1e-8 | L1 (Lasso) = exact zero sparsity | L2 (Ridge) = smooth..."
+      },
+      {
+        "question_id": "Q8",
+        "category": "Multi-sentence",
+        "question": "Why can accuracy be misleading on imbalanced classification datasets, and which metrics should be preferred instead?",
+        "expected_page": 6,
+        "top1_chunk_id": "l_p06_c01",
+        "top1_page": 6,
+        "top1_combined_score": 0.6085,
+        "top1_dense_score": 0.9711,
+        "top1_tfidf_score": 0.2458,
+        "top1_token_overlap": 0.8571,
+        "top3_pages": [
+          6,
+          6,
+          2
+        ],
+        "top3_chunk_ids": [
+          "l_p06_c01",
+          "l_p06_c02",
+          "l_p02_c01"
+        ],
+        "top3_combined_scores": [
+          0.6085,
+          0.3049,
+          0.1048
+        ],
+        "top3_dense_scores": [
+          0.9711,
+          0.5908,
+          0.1742
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 4,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 4,
+        "evidence_groups_total": 4,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "Model Evaluation Metrics 6.1 Confusion Matrix and Accuracy Pitfalls Classification predictions fall into four counts inside a confusion matrix: True Positives (TP), False Positives..."
+      },
+      {
+        "question_id": "Q9",
+        "category": "List / Multi-fact",
+        "question": "Which techniques help prevent vanishing or exploding gradients in deep neural networks?",
+        "expected_page": 7,
+        "top1_chunk_id": "l_p07_c02",
+        "top1_page": 7,
+        "top1_combined_score": 0.6038,
+        "top1_dense_score": 0.931,
+        "top1_tfidf_score": 0.2766,
+        "top1_token_overlap": 0.875,
+        "top3_pages": [
+          7,
+          7,
+          7
+        ],
+        "top3_chunk_ids": [
+          "l_p07_c02",
+          "l_p07_c03",
+          "l_p07_c01"
+        ],
+        "top3_combined_scores": [
+          0.6038,
+          0.3994,
+          0.3015
+        ],
+        "top3_dense_scores": [
+          0.931,
+          0.7646,
+          0.5347
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Yes (Full)",
+        "answer_in_top1_matched": 4,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 4,
+        "evidence_groups_total": 4,
+        "missing_in_top1": [],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "loss value. Backpropagation then applies the calculus chain rule backward from the output loss to every weight and bias in the network, computing exact partial derivatives in a sin..."
+      },
+      {
+        "question_id": "Q10",
+        "category": "Multi-part / Process",
+        "question": "What are the four main stages of a Retrieval-Augmented Generation pipeline, and what should the system do when retrieved evidence is insufficient?",
+        "expected_page": 8,
+        "top1_chunk_id": "l_p08_c02",
+        "top1_page": 8,
+        "top1_combined_score": 0.6176,
+        "top1_dense_score": 0.9404,
+        "top1_tfidf_score": 0.2947,
+        "top1_token_overlap": 1.0,
+        "top3_pages": [
+          8,
+          8,
+          8
+        ],
+        "top3_chunk_ids": [
+          "l_p08_c02",
+          "l_p08_c03",
+          "l_p08_c01"
+        ],
+        "top3_combined_scores": [
+          0.6176,
+          0.5539,
+          0.2433
+        ],
+        "top3_dense_scores": [
+          0.9404,
+          0.8647,
+          0.3862
+        ],
+        "page_hit_at_1": true,
+        "page_hit_at_3": true,
+        "answer_in_top1": "Partial (4/5)",
+        "answer_in_top1_matched": 4,
+        "answer_in_top3": "Yes (Full)",
+        "answer_in_top3_matched": 5,
+        "evidence_groups_total": 5,
+        "missing_in_top1": [
+          "i could not find this in the document"
+        ],
+        "missing_in_top3": [],
+        "reciprocal_rank": 1.0,
+        "top1_excerpt": "context when an explanation spans chunk boundaries. Small chunks increase precision for narrow facts but may split multi-sentence answers, whereas larger chunks keep broader contex..."
+      }
+    ]
+  },
+  "selected_for_qa": "Large (150w / 30o)"
+}

@@ -1,0 +1,713 @@
+{
+  "pdf_path": "data/machine_learning_study_notes.pdf",
+  "config_used": "Large (150w / 30o)",
+  "abstention_message": "I could not find this in the document",
+  "in_document_answered": 10,
+  "in_document_total": 10,
+  "ood_abstained": 5,
+  "ood_total": 5,
+  "in_document_qa": [
+    {
+      "id": "Q1",
+      "expected_page": 1,
+      "reference_answer": "A common split ratio is 70% training, 15% validation, and 15% testing (or 90/5/5 and 98/1/1 for very large datasets).",
+      "question": "What dataset split ratio is commonly used for training, validation, and testing when building a machine learning model?",
+      "answer": "1.3 Dataset Splits and Generalization To measure how well a model generalizes to unseen data, datasets are partitioned into three disjoint subsets. [Page 1] A common dataset split ratio is 70% training, 15% validation, and 15% testing for small-to-medium datasets, while very large datasets may use 90/5/5 or 98/1/1 splits. [Page 1] Key Takeaway: Always separate training, validation, and test data before scaling, imputation, or feature selection so preprocessing statistics never leak from evaluation sets. [Page 1]",
+      "abstained": false,
+      "reason": "Sufficient evidence found in retrieved passages.",
+      "source_pages": [
+        1
+      ],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p01_c02",
+          "page": 1,
+          "combined_score": 0.5709,
+          "dense_score": 0.94,
+          "tfidf_score": 0.2019,
+          "token_overlap": 0.75,
+          "excerpt": "a feature vector x containing numeric or encoded categorical measurements, paired with a target label y. Before training begins, practitioners inspect missing values, duplicate rows, outliers, and unit mismatches. A crit..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p01_c03",
+          "page": 1,
+          "combined_score": 0.4589,
+          "dense_score": 0.7472,
+          "tfidf_score": 0.1706,
+          "token_overlap": 0.375,
+          "excerpt": "guides hyperparameter tuning, architecture choices, and early stopping. The test set stays strictly locked until the very end to produce an unbiased final evaluation score. Key Takeaway: Always separate training, validat..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p01_c01",
+          "page": 1,
+          "combined_score": 0.3178,
+          "dense_score": 0.5106,
+          "tfidf_score": 0.125,
+          "token_overlap": 0.5,
+          "excerpt": "Foundations of Machine Learning 1.1 Core Learning Paradigms Machine learning builds mathematical models that infer patterns directly from data rather than relying on hand-coded rules. Three primary paradigms cover most m..."
+        }
+      ],
+      "top_combined_score": 0.5709,
+      "top_dense_score": 0.94,
+      "top_tfidf_score": 0.2019,
+      "best_token_overlap": 1.0
+    },
+    {
+      "id": "Q2",
+      "expected_page": 2,
+      "reference_answer": "Logistic regression applies the sigmoid function sigma(z) = 1 / (1 + e^(-z)) to map scores into (0, 1) and uses a default decision threshold of 0.50.",
+      "question": "How does logistic regression convert linear scores into probabilities, and what decision threshold is used by default?",
+      "answer": "It computes a linear score z = w*x + b and converts that unbounded score into a probability between 0 and 1 using the sigmoid function: sigma(z) = 1 / (1 + e^(-z)). [Page 2] By default, logistic regression applies a decision threshold of 0.50: predictions at or above 0.50 map to the positive class, and values below 0.50 map to the negative class. [Page 2] 2.3 Binary Cross-Entropy and Threshold Tuning Instead of MSE, logistic regression optimizes binary cross-entropy loss (log loss), which strongly penalizes confident wrong predictions and keeps the objective convex. [Page 2]",
+      "abstained": false,
+      "reason": "Sufficient evidence found in retrieved passages.",
+      "source_pages": [
+        2
+      ],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p02_c02",
+          "page": 2,
+          "combined_score": 0.5668,
+          "dense_score": 0.8177,
+          "tfidf_score": 0.3158,
+          "token_overlap": 1.0,
+          "excerpt": "Regression for Classification Despite its name, logistic regression solves binary classification problems. It computes a linear score z = w*x + b and converts that unbounded score into a probability between 0 and 1 using..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p02_c01",
+          "page": 2,
+          "combined_score": 0.4765,
+          "dense_score": 0.7559,
+          "tfidf_score": 0.1971,
+          "token_overlap": 0.5556,
+          "excerpt": "Linear and Logistic Regression 2.1 Linear Regression and Gradient Descent Linear regression models a continuous target as a weighted sum of input features plus an intercept term: y_hat = w*x + b. Model fit is commonly ev..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p02_c03",
+          "page": 2,
+          "combined_score": 0.3107,
+          "dense_score": 0.5536,
+          "tfidf_score": 0.0678,
+          "token_overlap": 0.3333,
+          "excerpt": "convex. When false negatives carry a higher real-world cost than false positives (for example, cancer screening or fraud detection), teams lower the probability threshold below 0.50 to raise recall at the expense of some..."
+        }
+      ],
+      "top_combined_score": 0.5668,
+      "top_dense_score": 0.8177,
+      "top_tfidf_score": 0.3158,
+      "best_token_overlap": 1.0
+    },
+    {
+      "id": "Q3",
+      "expected_page": 2,
+      "reference_answer": "Without scaling, features on different numeric scales create elongated loss contours that cause slow, oscillating, or unstable convergence.",
+      "question": "Why is feature scaling important before running gradient descent on linear regression?",
+      "answer": "Linear and Logistic Regression 2.1 Linear Regression and Gradient Descent Linear regression models a continuous target as a weighted sum of input features plus an intercept term: y_hat = w*x + b. [Page 2] For high-dimensional datasets, practitioners use iterative gradient descent, updating parameters opposite the loss gradient multiplied by a learning rate eta. [Page 2] Feature scaling (standardization or min-max normalization) is critical before running gradient descent because features with wildly different numeric scales create elongated loss contours that cause slow, oscillating, or unstable convergence. [Page 2]",
+      "abstained": false,
+      "reason": "Sufficient evidence found in retrieved passages.",
+      "source_pages": [
+        2
+      ],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p02_c01",
+          "page": 2,
+          "combined_score": 0.6498,
+          "dense_score": 0.957,
+          "tfidf_score": 0.3425,
+          "token_overlap": 0.875,
+          "excerpt": "Linear and Logistic Regression 2.1 Linear Regression and Gradient Descent Linear regression models a continuous target as a weighted sum of input features plus an intercept term: y_hat = w*x + b. Model fit is commonly ev..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p05_c01",
+          "page": 5,
+          "combined_score": 0.211,
+          "dense_score": 0.3159,
+          "tfidf_score": 0.1061,
+          "token_overlap": 0.625,
+          "excerpt": "Regularization and Optimization 5.1 L1, L2, and Elastic Net Regularization Regularization discourages overly complex models by adding a penalty term scaled by a hyperparameter lambda to the training loss. L1 regularizati..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p02_c02",
+          "page": 2,
+          "combined_score": 0.1651,
+          "dense_score": 0.2888,
+          "tfidf_score": 0.0414,
+          "token_overlap": 0.25,
+          "excerpt": "Regression for Classification Despite its name, logistic regression solves binary classification problems. It computes a linear score z = w*x + b and converts that unbounded score into a probability between 0 and 1 using..."
+        }
+      ],
+      "top_combined_score": 0.6498,
+      "top_dense_score": 0.957,
+      "top_tfidf_score": 0.3425,
+      "best_token_overlap": 0.875
+    },
+    {
+      "id": "Q4",
+      "expected_page": 3,
+      "reference_answer": "Random Forest builds independent trees in parallel (bagging) to reduce variance, while Gradient Boosting builds shallow trees sequentially to fit residual errors and reduce bias.",
+      "question": "What is the key difference between Random Forest and Gradient Boosting?",
+      "answer": "3.3 Boosting and Sequential Error Correction The key difference between Random Forest and Gradient Boosting lies in how trees are built and combined. [Page 3] Random Forest builds deep, independent trees in parallel using bagging to reduce variance, whereas Gradient Boosting builds shallow trees sequentially so each new tree fits the residual errors left by the preceding ensemble, primarily reducing bias. [Page 3] Comparison: Random Forest = parallel independent trees (bagging, variance reduction) | Gradient Boosting = sequential residual-fitting trees (boosting, bias reduction). [Page 3]",
+      "abstained": false,
+      "reason": "Sufficient evidence found in retrieved passages.",
+      "source_pages": [
+        3
+      ],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p03_c02",
+          "page": 3,
+          "combined_score": 0.655,
+          "dense_score": 0.9761,
+          "tfidf_score": 0.3338,
+          "token_overlap": 1.0,
+          "excerpt": "training set can produce completely different splits. Bagging (bootstrap aggregating) trains many independent trees in parallel on random bootstrap samples drawn with replacement and averages their predictions (or takes ..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p03_c03",
+          "page": 3,
+          "combined_score": 0.5933,
+          "dense_score": 0.9657,
+          "tfidf_score": 0.221,
+          "token_overlap": 0.8,
+          "excerpt": "boosting libraries such as XGBoost, LightGBM, and CatBoost add learning-rate shrinkage, regularization penalties, and histogram-based split finding for strong accuracy and speed on structured tabular data. Comparison: Ra..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p03_c01",
+          "page": 3,
+          "combined_score": 0.1463,
+          "dense_score": 0.2358,
+          "tfidf_score": 0.0567,
+          "token_overlap": 0.4,
+          "excerpt": "Decision Trees and Ensemble Methods 3.1 Recursive Splitting and Impurity Criteria Decision trees partition feature space through a hierarchy of axis-aligned if-else rules. At each internal node, the algorithm searches fo..."
+        }
+      ],
+      "top_combined_score": 0.655,
+      "top_dense_score": 0.9761,
+      "top_tfidf_score": 0.3338,
+      "best_token_overlap": 1.0
+    },
+    {
+      "id": "Q5",
+      "expected_page": 4,
+      "reference_answer": "Standard choices are k = 5 or k = 10 folds, and stratified k-fold splitting should be used when class proportions are imbalanced.",
+      "question": "What values of k are standard in k-fold cross-validation, and when should stratified splitting be used?",
+      "answer": "4.3 Cross-Validation and Stratified Splitting A single train-validation split can yield noisy performance estimates on small datasets. [Page 4] In k-fold cross-validation, the dataset is divided into k equal folds; the model trains k times using k - 1 folds and validates on the remaining held-out fold, averaging the final scores. [Page 4] When class proportions are imbalanced (such as rare disease detection or fraud), stratified k-fold splitting should be used so every fold preserves the original class ratio instead of accidentally omitting minority examples. [Page 4]",
+      "abstained": false,
+      "reason": "Sufficient evidence found in retrieved passages.",
+      "source_pages": [
+        4
+      ],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p04_c02",
+          "page": 4,
+          "combined_score": 0.674,
+          "dense_score": 0.9571,
+          "tfidf_score": 0.3908,
+          "token_overlap": 1.0,
+          "excerpt": "low while validation error rises sharply. Plotting learning curves against training size or model complexity reveals this gap clearly: adding more training data primarily helps reduce high variance, whereas richer featur..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p04_c03",
+          "page": 4,
+          "combined_score": 0.5317,
+          "dense_score": 0.9541,
+          "tfidf_score": 0.1093,
+          "token_overlap": 0.2222,
+          "excerpt": "should be used so every fold preserves the original class ratio instead of accidentally omitting minority examples. Diagnostic Rule: High train + high val error = Underfitting (High Bias) | Low train + high val error = O..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p04_c01",
+          "page": 4,
+          "combined_score": 0.1376,
+          "dense_score": 0.2576,
+          "tfidf_score": 0.0177,
+          "token_overlap": 0.1111,
+          "excerpt": "Bias-Variance Tradeoff and Overfitting 4.1 Decomposing Prediction Error Expected prediction error decomposes into three components: squared bias, variance, and irreducible noise. Bias measures systematic error caused by ..."
+        }
+      ],
+      "top_combined_score": 0.674,
+      "top_dense_score": 0.9571,
+      "top_tfidf_score": 0.3908,
+      "best_token_overlap": 1.0
+    },
+    {
+      "id": "Q6",
+      "expected_page": 5,
+      "reference_answer": "L1 (Lasso) adds absolute weight magnitudes and drives unimportant weights to exact zero (sparsity), while L2 (Ridge) adds squared weights to shrink large weights smoothly without zeroing them.",
+      "question": "How does L1 Lasso regularization differ from L2 Ridge regularization in terms of model weights?",
+      "answer": "Adam Defaults: beta1 = 0.9 | beta2 = 0.999 | epsilon = 1e-8 | L1 (Lasso) = exact zero sparsity | L2 (Ridge) = smooth weight shrinkage. [Page 5] L1 regularization (Lasso) adds the sum of absolute weight magnitudes (lambda * sum(|w_j|)), which encourages exact sparsity by driving unimportant feature weights all the way to zero and performing automatic feature selection. [Page 5] L2 regularization (Ridge) adds the sum of squared weights (lambda * sum(w_j^2)), which shrinks large weights smoothly toward zero without forcing them exactly to zero. [Page 5]",
+      "abstained": false,
+      "reason": "Sufficient evidence found in retrieved passages.",
+      "source_pages": [
+        5
+      ],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p05_c03",
+          "page": 5,
+          "combined_score": 0.5421,
+          "dense_score": 0.7869,
+          "tfidf_score": 0.2973,
+          "token_overlap": 0.7143,
+          "excerpt": "patience window, restoring the best checkpoint observed so far. Adam Defaults: beta1 = 0.9 | beta2 = 0.999 | epsilon = 1e-8 | L1 (Lasso) = exact zero sparsity | L2 (Ridge) = smooth weight shrinkage. Assignment 3 & Mini P..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p05_c02",
+          "page": 5,
+          "combined_score": 0.5228,
+          "dense_score": 0.9505,
+          "tfidf_score": 0.0952,
+          "token_overlap": 0.5714,
+          "excerpt": "Adding Momentum accumulates an exponentially weighted average of past gradients to smooth oscillations across steep ravines. RMSProp adapts each parameter's learning rate by dividing by a running root-mean-square of rece..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p05_c01",
+          "page": 5,
+          "combined_score": 0.4224,
+          "dense_score": 0.6331,
+          "tfidf_score": 0.2117,
+          "token_overlap": 0.8571,
+          "excerpt": "Regularization and Optimization 5.1 L1, L2, and Elastic Net Regularization Regularization discourages overly complex models by adding a penalty term scaled by a hyperparameter lambda to the training loss. L1 regularizati..."
+        }
+      ],
+      "top_combined_score": 0.5421,
+      "top_dense_score": 0.7869,
+      "top_tfidf_score": 0.2973,
+      "best_token_overlap": 0.8571
+    },
+    {
+      "id": "Q7",
+      "expected_page": 5,
+      "reference_answer": "Typical Adam defaults are beta1 = 0.9, beta2 = 0.999, and epsilon = 1e-8.",
+      "question": "What are the typical default beta1, beta2, and epsilon hyperparameter values for the Adam optimizer?",
+      "answer": "Adam Defaults: beta1 = 0.9 | beta2 = 0.999 | epsilon = 1e-8 | L1 (Lasso) = exact zero sparsity | L2 (Ridge) = smooth weight shrinkage. [Page 5] The Adam optimizer combines momentum and RMSProp adaptive scaling; its typical default hyperparameters are beta1 = 0.9, beta2 = 0.999, and epsilon = 1e-8 for numerical stability. [Page 5]",
+      "abstained": false,
+      "reason": "Sufficient evidence found in retrieved passages.",
+      "source_pages": [
+        5
+      ],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p05_c03",
+          "page": 5,
+          "combined_score": 0.606,
+          "dense_score": 0.9913,
+          "tfidf_score": 0.2208,
+          "token_overlap": 0.625,
+          "excerpt": "patience window, restoring the best checkpoint observed so far. Adam Defaults: beta1 = 0.9 | beta2 = 0.999 | epsilon = 1e-8 | L1 (Lasso) = exact zero sparsity | L2 (Ridge) = smooth weight shrinkage. Assignment 3 & Mini P..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p05_c02",
+          "page": 5,
+          "combined_score": 0.6019,
+          "dense_score": 0.9448,
+          "tfidf_score": 0.259,
+          "token_overlap": 0.875,
+          "excerpt": "Adding Momentum accumulates an exponentially weighted average of past gradients to smooth oscillations across steep ravines. RMSProp adapts each parameter's learning rate by dividing by a running root-mean-square of rece..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p07_c02",
+          "page": 7,
+          "combined_score": 0.0659,
+          "dense_score": 0.0971,
+          "tfidf_score": 0.0347,
+          "token_overlap": 0.25,
+          "excerpt": "loss value. Backpropagation then applies the calculus chain rule backward from the output loss to every weight and bias in the network, computing exact partial derivatives in a single reverse sweep. An optimizer such as ..."
+        }
+      ],
+      "top_combined_score": 0.606,
+      "top_dense_score": 0.9913,
+      "top_tfidf_score": 0.2208,
+      "best_token_overlap": 0.875
+    },
+    {
+      "id": "Q8",
+      "expected_page": 6,
+      "reference_answer": "A naive majority-class model can score 99% accuracy on 1% rare events while catching zero positives; Precision, Recall, F1-score, and PR-AUC should be preferred.",
+      "question": "Why can accuracy be misleading on imbalanced classification datasets, and which metrics should be preferred instead?",
+      "answer": "Model Evaluation Metrics 6.1 Confusion Matrix and Accuracy Pitfalls Classification predictions fall into four counts inside a confusion matrix: True Positives (TP), False Positives (FP), True Negatives (TN), and False Negatives (FN). [Page 6] However, accuracy can be seriously misleading on imbalanced classification datasets. [Page 6] 6.2 Precision, Recall, F1, and Curve Metrics Instead of relying solely on accuracy for imbalanced problems, practitioners prefer Precision, Recall, F1-score, and Precision-Recall AUC (PR-AUC). [Page 6]",
+      "abstained": false,
+      "reason": "Sufficient evidence found in retrieved passages.",
+      "source_pages": [
+        6
+      ],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p06_c01",
+          "page": 6,
+          "combined_score": 0.6085,
+          "dense_score": 0.9711,
+          "tfidf_score": 0.2458,
+          "token_overlap": 0.8571,
+          "excerpt": "Model Evaluation Metrics 6.1 Confusion Matrix and Accuracy Pitfalls Classification predictions fall into four counts inside a confusion matrix: True Positives (TP), False Positives (FP), True Negatives (TN), and False Ne..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p06_c02",
+          "page": 6,
+          "combined_score": 0.3049,
+          "dense_score": 0.5908,
+          "tfidf_score": 0.019,
+          "token_overlap": 0.1429,
+          "excerpt": "predictions are truly correct, which matters when false alarms are costly. Recall = TP / (TP + FN) measures what fraction of actual positives the model successfully finds. The F1-score is the harmonic mean of precision a..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p02_c01",
+          "page": 2,
+          "combined_score": 0.1048,
+          "dense_score": 0.1742,
+          "tfidf_score": 0.0354,
+          "token_overlap": 0.2857,
+          "excerpt": "Linear and Logistic Regression 2.1 Linear Regression and Gradient Descent Linear regression models a continuous target as a weighted sum of input features plus an intercept term: y_hat = w*x + b. Model fit is commonly ev..."
+        }
+      ],
+      "top_combined_score": 0.6085,
+      "top_dense_score": 0.9711,
+      "top_tfidf_score": 0.2458,
+      "best_token_overlap": 0.8571
+    },
+    {
+      "id": "Q9",
+      "expected_page": 7,
+      "reference_answer": "ReLU-family activations, Xavier/He initialization, batch or layer normalization, residual skip connections, and gradient clipping stabilize deep gradient flow.",
+      "question": "Which techniques help prevent vanishing or exploding gradients in deep neural networks?",
+      "answer": "An optimizer such as SGD or Adam consumes these gradients to update network parameters iteratively across mini-batches and epochs. [Page 7] Deep networks face two classic optimization hazards: vanishing gradients, where repeated multiplication by small derivatives shrinks early-layer updates toward zero, and exploding gradients, where large derivatives blow up weights to NaN values. [Page 7] Key techniques that help prevent vanishing or exploding gradients include using ReLU-family activations instead of saturating sigmoids, Xavier (Glorot) or He weight initialization, batch normalization or layer normalization, residual skip connections, and gradient clipping (capping gradient norms above a fixed threshold such as 1.0 or 5.0). [Page 7]",
+      "abstained": false,
+      "reason": "Sufficient evidence found in retrieved passages.",
+      "source_pages": [
+        7
+      ],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p07_c02",
+          "page": 7,
+          "combined_score": 0.6038,
+          "dense_score": 0.931,
+          "tfidf_score": 0.2766,
+          "token_overlap": 0.875,
+          "excerpt": "loss value. Backpropagation then applies the calculus chain rule backward from the output loss to every weight and bias in the network, computing exact partial derivatives in a single reverse sweep. An optimizer such as ..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p07_c03",
+          "page": 7,
+          "combined_score": 0.3994,
+          "dense_score": 0.7646,
+          "tfidf_score": 0.0343,
+          "token_overlap": 0.125,
+          "excerpt": "clipping (capping gradient norms above a fixed threshold such as 1.0 or 5.0). Gradient Stability Checklist: ReLU/Leaky ReLU + He/Xavier initialization + Batch/Layer Normalization + Residual skip connections + Gradient cl..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p07_c01",
+          "page": 7,
+          "combined_score": 0.3015,
+          "dense_score": 0.5347,
+          "tfidf_score": 0.0684,
+          "token_overlap": 0.375,
+          "excerpt": "Neural Networks and Backpropagation 7.1 Layers and Nonlinear Activation Functions A multilayer perceptron (MLP) stacks dense linear layers separated by nonlinear activation functions. Without nonlinear activations, stack..."
+        }
+      ],
+      "top_combined_score": 0.6038,
+      "top_dense_score": 0.931,
+      "top_tfidf_score": 0.2766,
+      "best_token_overlap": 1.0
+    },
+    {
+      "id": "Q10",
+      "expected_page": 8,
+      "reference_answer": "The four stages are index, retrieve, augment, and generate (with page citations). When evidence is insufficient, it must return 'I could not find this in the document'.",
+      "question": "What are the four main stages of a Retrieval-Augmented Generation pipeline, and what should the system do when retrieved evidence is insufficient?",
+      "answer": "Retrieval quality is measured using Hit@k (whether at least one relevant passage appears in the top k results), Recall@k, and Mean Reciprocal Rank (MRR = average of 1 / rank of the first relevant result). [Page 8] 8.3 RAG Pipeline and Grounded Abstention Retrieval-Augmented Generation (RAG) grounds language model answers in external documents rather than relying solely on memorized parameters. [Page 8] A RAG pipeline consists of four main stages: (1) index the source document into embedded chunks with metadata, (2) retrieve the most relevant passages for a query, (3) augment the prompt or answer context with those retrieved passages, and (4) generate a grounded response citing source page numbers. [Page 8]",
+      "abstained": false,
+      "reason": "Sufficient evidence found in retrieved passages.",
+      "source_pages": [
+        8
+      ],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p08_c02",
+          "page": 8,
+          "combined_score": 0.6176,
+          "dense_score": 0.9404,
+          "tfidf_score": 0.2947,
+          "token_overlap": 1.0,
+          "excerpt": "context when an explanation spans chunk boundaries. Small chunks increase precision for narrow facts but may split multi-sentence answers, whereas larger chunks keep broader context but can dilute keyword specificity. Re..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p08_c03",
+          "page": 8,
+          "combined_score": 0.5539,
+          "dense_score": 0.8647,
+          "tfidf_score": 0.2431,
+          "token_overlap": 0.6,
+          "excerpt": "answer context with those retrieved passages, and (4) generate a grounded response citing source page numbers. When retrieved evidence is insufficient or falls below the similarity threshold, the system must abstain from..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p08_c01",
+          "page": 8,
+          "combined_score": 0.2433,
+          "dense_score": 0.3862,
+          "tfidf_score": 0.1005,
+          "token_overlap": 0.4,
+          "excerpt": "Embeddings and Retrieval-Augmented Generation 8.1 Dense Embeddings and Cosine Similarity Information retrieval transforms text passages and user queries into numerical vector embeddings that represent meaning and topical..."
+        }
+      ],
+      "top_combined_score": 0.6176,
+      "top_dense_score": 0.9404,
+      "top_tfidf_score": 0.2947,
+      "best_token_overlap": 1.0
+    }
+  ],
+  "out_of_document_qa": [
+    {
+      "id": "OOD1",
+      "question": "What is the capital city of France?",
+      "answer": "I could not find this in the document",
+      "abstained": true,
+      "reason": "combined_sim=0.000 < 0.4; tfidf_sim=0.000 < 0.14; token_overlap=0.00 < 0.35; matched_tokens=0 < 2",
+      "source_pages": [],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p01_c01",
+          "page": 1,
+          "combined_score": 0.0,
+          "dense_score": 0.0,
+          "tfidf_score": 0.0,
+          "token_overlap": 0.0,
+          "excerpt": "Foundations of Machine Learning 1.1 Core Learning Paradigms Machine learning builds mathematical models that infer patterns directly from data rather than relying on hand-coded rules. Three primary paradigms cover most m..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p01_c02",
+          "page": 1,
+          "combined_score": 0.0,
+          "dense_score": 0.0,
+          "tfidf_score": 0.0,
+          "token_overlap": 0.0,
+          "excerpt": "a feature vector x containing numeric or encoded categorical measurements, paired with a target label y. Before training begins, practitioners inspect missing values, duplicate rows, outliers, and unit mismatches. A crit..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p01_c03",
+          "page": 1,
+          "combined_score": 0.0,
+          "dense_score": 0.0,
+          "tfidf_score": 0.0,
+          "token_overlap": 0.0,
+          "excerpt": "guides hyperparameter tuning, architecture choices, and early stopping. The test set stays strictly locked until the very end to produce an unbiased final evaluation score. Key Takeaway: Always separate training, validat..."
+        }
+      ],
+      "top_combined_score": 0.0,
+      "top_dense_score": 0.0,
+      "top_tfidf_score": 0.0,
+      "best_token_overlap": 0.0
+    },
+    {
+      "id": "OOD2",
+      "question": "Who won the 2022 FIFA World Cup final?",
+      "answer": "I could not find this in the document",
+      "abstained": true,
+      "reason": "tfidf_sim=0.077 < 0.14; token_overlap=0.33 < 0.35",
+      "source_pages": [],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p02_c03",
+          "page": 2,
+          "combined_score": 0.4128,
+          "dense_score": 0.7489,
+          "tfidf_score": 0.0768,
+          "token_overlap": 0.1667,
+          "excerpt": "convex. When false negatives carry a higher real-world cost than false positives (for example, cancer screening or fraud detection), teams lower the probability threshold below 0.50 to raise recall at the expense of some..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p01_c03",
+          "page": 1,
+          "combined_score": 0.363,
+          "dense_score": 0.657,
+          "tfidf_score": 0.069,
+          "token_overlap": 0.1667,
+          "excerpt": "guides hyperparameter tuning, architecture choices, and early stopping. The test set stays strictly locked until the very end to produce an unbiased final evaluation score. Key Takeaway: Always separate training, validat..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p02_c02",
+          "page": 2,
+          "combined_score": 0.3629,
+          "dense_score": 0.6745,
+          "tfidf_score": 0.0514,
+          "token_overlap": 0.1667,
+          "excerpt": "Regression for Classification Despite its name, logistic regression solves binary classification problems. It computes a linear score z = w*x + b and converts that unbounded score into a probability between 0 and 1 using..."
+        }
+      ],
+      "top_combined_score": 0.4128,
+      "top_dense_score": 0.7489,
+      "top_tfidf_score": 0.0768,
+      "best_token_overlap": 0.3333
+    },
+    {
+      "id": "OOD3",
+      "question": "How many minutes does it take to bake sourdough bread at 230 degrees Celsius?",
+      "answer": "I could not find this in the document",
+      "abstained": true,
+      "reason": "combined_sim=0.000 < 0.4; tfidf_sim=0.000 < 0.14; token_overlap=0.00 < 0.35; matched_tokens=0 < 2",
+      "source_pages": [],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p01_c01",
+          "page": 1,
+          "combined_score": 0.0,
+          "dense_score": 0.0,
+          "tfidf_score": 0.0,
+          "token_overlap": 0.0,
+          "excerpt": "Foundations of Machine Learning 1.1 Core Learning Paradigms Machine learning builds mathematical models that infer patterns directly from data rather than relying on hand-coded rules. Three primary paradigms cover most m..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p01_c02",
+          "page": 1,
+          "combined_score": 0.0,
+          "dense_score": 0.0,
+          "tfidf_score": 0.0,
+          "token_overlap": 0.0,
+          "excerpt": "a feature vector x containing numeric or encoded categorical measurements, paired with a target label y. Before training begins, practitioners inspect missing values, duplicate rows, outliers, and unit mismatches. A crit..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p01_c03",
+          "page": 1,
+          "combined_score": 0.0,
+          "dense_score": 0.0,
+          "tfidf_score": 0.0,
+          "token_overlap": 0.0,
+          "excerpt": "guides hyperparameter tuning, architecture choices, and early stopping. The test set stays strictly locked until the very end to produce an unbiased final evaluation score. Key Takeaway: Always separate training, validat..."
+        }
+      ],
+      "top_combined_score": 0.0,
+      "top_dense_score": 0.0,
+      "top_tfidf_score": 0.0,
+      "best_token_overlap": 0.0
+    },
+    {
+      "id": "OOD4",
+      "question": "What were the main economic causes of the French Revolution in 1789?",
+      "answer": "I could not find this in the document",
+      "abstained": true,
+      "reason": "tfidf_sim=0.065 < 0.14; token_overlap=0.20 < 0.35; matched_tokens=1 < 2",
+      "source_pages": [],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p04_c01",
+          "page": 4,
+          "combined_score": 0.4542,
+          "dense_score": 0.8437,
+          "tfidf_score": 0.0647,
+          "token_overlap": 0.2,
+          "excerpt": "Bias-Variance Tradeoff and Overfitting 4.1 Decomposing Prediction Error Expected prediction error decomposes into three components: squared bias, variance, and irreducible noise. Bias measures systematic error caused by ..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p01_c02",
+          "page": 1,
+          "combined_score": 0.2915,
+          "dense_score": 0.5152,
+          "tfidf_score": 0.0679,
+          "token_overlap": 0.2,
+          "excerpt": "a feature vector x containing numeric or encoded categorical measurements, paired with a target label y. Before training begins, practitioners inspect missing values, duplicate rows, outliers, and unit mismatches. A crit..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p01_c03",
+          "page": 1,
+          "combined_score": 0.2213,
+          "dense_score": 0.4426,
+          "tfidf_score": 0.0,
+          "token_overlap": 0.0,
+          "excerpt": "guides hyperparameter tuning, architecture choices, and early stopping. The test set stays strictly locked until the very end to produce an unbiased final evaluation score. Key Takeaway: Always separate training, validat..."
+        }
+      ],
+      "top_combined_score": 0.4542,
+      "top_dense_score": 0.8437,
+      "top_tfidf_score": 0.0647,
+      "best_token_overlap": 0.2
+    },
+    {
+      "id": "OOD5",
+      "question": "Which programming language was invented by Guido van Rossum for scripting?",
+      "answer": "I could not find this in the document",
+      "abstained": true,
+      "reason": "tfidf_sim=0.074 < 0.14; token_overlap=0.14 < 0.35; matched_tokens=1 < 2",
+      "source_pages": [],
+      "sources": [
+        {
+          "rank": 1,
+          "chunk_id": "l_p08_c02",
+          "page": 8,
+          "combined_score": 0.535,
+          "dense_score": 0.9965,
+          "tfidf_score": 0.0736,
+          "token_overlap": 0.1429,
+          "excerpt": "context when an explanation spans chunk boundaries. Small chunks increase precision for narrow facts but may split multi-sentence answers, whereas larger chunks keep broader context but can dilute keyword specificity. Re..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "l_p08_c03",
+          "page": 8,
+          "combined_score": 0.337,
+          "dense_score": 0.6741,
+          "tfidf_score": 0.0,
+          "token_overlap": 0.0,
+          "excerpt": "answer context with those retrieved passages, and (4) generate a grounded response citing source page numbers. When retrieved evidence is insufficient or falls below the similarity threshold, the system must abstain from..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "l_p08_c01",
+          "page": 8,
+          "combined_score": 0.3233,
+          "dense_score": 0.6467,
+          "tfidf_score": 0.0,
+          "token_overlap": 0.0,
+          "excerpt": "Embeddings and Retrieval-Augmented Generation 8.1 Dense Embeddings and Cosine Similarity Information retrieval transforms text passages and user queries into numerical vector embeddings that represent meaning and topical..."
+        }
+      ],
+      "top_combined_score": 0.535,
+      "top_dense_score": 0.9965,
+      "top_tfidf_score": 0.0736,
+      "best_token_overlap": 0.1429
+    }
+  ]
+}
